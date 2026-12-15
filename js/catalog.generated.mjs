@@ -264,7 +264,7 @@ export const definitions = [
       "NAND|6|1 2 4 5",
       "NAND|8|9 10 12 13",
     ], 2],
-  ["74x42", "Toshiba TC74HC42AP PDIP-16, TC74HC42AP/AF, 2014-03-01 pp.1–2; reviewed 2026-12-10 (95%); https://toshiba-semicon-storage.com/info/TC74HC42AP_datasheet_en_20140301.pdf?did=16292&prodName=TC74HC42AP",
+  ["74x42", "Toshiba TC74HC42AP PDIP-16, TC74HC42AP/AF, 2014-03-01 pp.1–2; reviewed 2026-12-10 (95%); https://resources.ampheo.com/static/datasheets/toshiba-electronic-devices-and-storage-corporation/tc74hc42af-el-f.pdf",
     ["1|Y0|output", "2|Y1|output", "3|Y2|output", "4|Y3|output", "5|Y4|output", "6|Y5|output", "7|Y6|output", "8|GND|ground", "9|Y7|output", "10|Y8|output", "11|Y9|output", "12|D|input", "13|C|input", "14|B|input", "15|A|input", "16|VCC|power"],
     [
       "NOT|n1|15",
@@ -1468,7 +1468,7 @@ export const definitions = [
       "MUX|n17|n2 n16 14",
       "RISE|13|n17 n1 #1 9",
     ], 2],
-  ["74x170", "TI SN74LS170N PDIP-16, SDLS065, 1988-03 pp.1, 3; reviewed 2026-12-10 (95%); https://www.ti.com/lit/ds/symlink/sn74ls170.pdf",
+  ["74x170", "TI SN74LS170N PDIP-16, SDLS065, 1988-03 pp.1, 3; reviewed 2026-12-10 (95%); https://unicornelectronics.com/ftp/Data%20Sheets/74170.pdf",
     ["1|D1|input", "2|D2|input", "3|D3|input", "4|RA1|input", "5|RA0|input", "6|Q3|output", "7|Q2|output", "8|GND|ground", "9|Q1|output", "10|Q0|output", "11|RE|input", "12|WE|input", "13|WA1|input", "14|WA0|input", "15|D0|input", "16|VCC|power"],
     [
       "NOT|n1|12",
@@ -4032,7 +4032,7 @@ export const definitions = [
       "MUX|n4|1 13 15",
       "RISE|15 14|n4 9 #1 #1",
     ], 2],
-  ["74x381", "TI SN74LS381AN PDIP-20, SDLS168, 1988-03 pp.1–3; reviewed 2026-12-10 (95%); https://www.ti.com/lit/ds/symlink/sn74ls381.pdf",
+  ["74x381", "TI SN74LS381AN PDIP-20, SDLS168, 1988-03 pp.1–3; reviewed 2026-12-10 (95%); https://shop.griederbauteile.ch/info/7/74LS381.pdf",
     ["1|A1|input", "2|B1|input", "3|A0|input", "4|B0|input", "5|S0|input", "6|S1|input", "7|S2|input", "8|F0|output", "9|F1|output", "10|GND|ground", "11|F2|output", "12|F3|output", "13|G|output", "14|P|output", "15|CN|input", "16|B3|input", "17|A3|input", "18|B2|input", "19|A2|input", "20|VCC|power"],
     [
       "NOT|n1|3",

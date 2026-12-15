@@ -20,6 +20,7 @@ Collection 側の作業ログ `work-in-progress/2026-10-08_structures_submodule_
 | D14 | `lib/structures.kicad_sym` のトランジスタ記号（Q_NPN / Q_PNP / Q_NPN_2E / Q_NPN_Schottky / Q_NPN_2E_Schottky）は `scripts/gen_lib.py` で一から生成する。以前の手描き版は KiCAD の Device:Q_NPN の座標を流用しており、改変版をライブラリとして配布すると CC-BY-SA 4.0 の例外が及ばないため描き直した。図の中の NPN / PNP も KiCAD の記号から自作の記号へ切り替えた（MOSFET・抵抗・ダイオード・電源記号は KiCAD 標準のまま。設計物に使う分には例外の範囲内）（2026-11-28） |
 | D15 | リポジトリの読み方や図の生成の流れを示す「概要の図」は、回路の図（D4・D10）とは別に扱う。Claude Design のキャンバスで作図して PNG に書き出し、`docs/design/images/` に置く。回路ではないので `gen_sch.py` / `verify_logic.py` の対象外で、図中の文字は日本語でよい。正本は README などの本文で、図は閲覧用。一覧と直し方は `docs/design/images/README.md`（2026-12-07） |
 | D16 | 仮想 IC は `unity/`・`dotnet/`・JavaScript パッケージとして配布する。ゲートレベルの回路は KiCad のネットリストから生成し、個別 IC は照合済みの DIP 仕様に基づく等価モデルを使う。出典は `scripts/virtual_part_sources.json`（2026-12-10） |
+| D17 | D13 の型番別補足を、動作図のある型番と構成説明や索引で調査した型番に拡張する。外から観測できる信号の流れと、メーカー図で確認した構成は別の節に置く。個別の機能を裏付ける資料がない場合は機能未照合と表示する。機能の確認だけで仮想 IC やピン仕様を追加しない（2026-12-15） |
 
 パイロット（2026-10-08）: `families/ttl_std/` 4 図、`families/cmos_hc/` 2 図、`patterns/05_flipflops_latches/` 3 図、`parts/74x00.md`。標準 TTL の抵抗値は TI SDLS029C p.4 で照合済み。
 
@@ -32,6 +33,8 @@ Collection 側の作業ログ `work-in-progress/2026-10-08_structures_submodule_
 第 5 バッチ（2026-11-28）: トランジスタ記号を自作に置き換え（D14）。`families/ttl_h/`（74H00、TI The TTL Data Book 第 2 版 1981）、`families/ttl_als/`（74ALS00、NSC AN-476。74AS は文章のみ）、`families/cmos_hc/` のトランスミッションゲート（TC74HC4066 の等価回路）を追加。全 38 図が `scripts/verify_logic.py` で 0 failure。続けて `patterns/` の「図なし」だった 4 項目（デコーダのツリー構成、プライオリティエンコーダ、パラレルレジスタ、直列加算）に図を追加。デコーダのツリー構成のために 2 → 4 デコーダの箱 `DEC24` を `lib/` と `verify_logic.py` のシミュレータに追加。全 42 図で 0 failure。
 
 レビュー（2026-11-28）: 第 3〜5 バッチの全体を検証。回路面は kicad-happy の回路図アナライザ（KiCAD とは別のパーサ）でトランジスタレベルの 9 図の素子数・ネット数・接続を `figures_ttl.NETS` と照合して全一致（DS-001 / SS-001 / RS-001 は説明用の図なので対象外）。コードレビューの指摘で、`Sch.wire` が座標を 0.01 mm に丸めて長さ 0 の配線を拒否するようにし（既存の入力保護の図と 74ALS の図に長さ 0 の配線が残っていたのを削除）、`_rails` に GND 側の終端を指定できる引数を追加、2 → 4 デコーダの模型を「無効なら全出力 H」に修正、多エミッタ PNP を `gen_lib.py` で拒否。全 42 図で 0 failure。
+
+型番別資料の拡充（2026-12-15）: [型番索引](../parts/README.md) で Collection の全 743 件と既存の図鑑外 3 件を扱う。メーカーの図を読み取った範囲と、資料が不足し判断を保留した箇所は各記事に記す。[照合記録](2026-12-15_part_references.md) も参照。
 
 未着手・保留:
 

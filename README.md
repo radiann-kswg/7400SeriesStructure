@@ -32,6 +32,12 @@
 | 仮想 IC を使う | [`unity/Documentation~/usage.md`](unity/Documentation~/usage.md) |
 | 決定事項を確かめる | [`docs/DECISIONS.md`](docs/DECISIONS.md) |
 
+### 図鑑から資料をたどる
+
+[型番索引](parts/README.md)から、実型番と資料の該当ページを開けます。[74x595](parts/74x595.md) なら、動作図で並列出力が変わる瞬間を確かめ、TI の機能図でシフト用と転送用のクロックを見比べられます。[74x933](parts/74x933.md) では古いデータブックのアドレス比較回路をたどれます。
+
+図鑑にある 743 型番のうち、607 件には Collection の動作例と対応する信号経路、132 件には資料から読める機能や構成を記載しました。[74x59](parts/74x59.md)・[74x117](parts/74x117.md)・[74x119](parts/74x119.md)・[74x515](parts/74x515.md) は個別の機能を確認できていません。動作例、メーカーの図、仮想 IC で実型番や版が異なる場合があります。ピン番号・電気特性は対象のメーカーと型番を指定して確認してください。
+
 ## 詳しく
 
 見出しを開くと、その項目の説明が出ます。
@@ -118,6 +124,8 @@ KiCAD 10 の `kicad-cli` を使います（`$KICAD_CLI` で場所を指定可）
 ```
 python scripts/gen_virtual_models.py           # カタログ（js/ と unity/Runtime/ の *.generated.*）を生成
 python scripts/gen_virtual_models.py --check   # 生成物が最新かを確かめる
+python scripts/check_part_references.py         # 型番索引、ローカルリンク、資料の表示ページ
+python scripts/check_part_references.py --collection ../7400SeriesCollection  # 公開マスターと使用例も照合
 ```
 
 テストベクトルの書き出しと、JavaScript・.NET での照合の手順は `usage.md` の「検証とモデルの追加」にあります。
