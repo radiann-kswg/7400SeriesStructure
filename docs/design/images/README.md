@@ -55,12 +55,13 @@
 
 ## 端子図（`parts/<型番>/pins.png`）
 
-`parts/<型番>.md` の冒頭（説明の段落があればその直後）に置く、DIP（一部 QUIP）の上面から見た端子配置と配線例の図です。端子のデータは 7400SeriesCollection の `docs/design/pinouts.json`（各型番の使用例の端子図の下書き）から取り、Claude Design のキャンバス「7400SeriesCollection README 図解」の頁「7400SeriesCollection：端子図」の型で全型番を生成しました（2026-12-15）。
+`parts/<型番>.md` の冒頭（説明の段落があればその直後）に置く、DIP（一部 QUIP）の上面から見た端子配置と配線例の図です。端子のデータは 7400SeriesCollection の `docs/design/pinouts.json` から取り、Claude Design のキャンバス「7400SeriesCollection README 図解」の頁「7400SeriesCollection：端子図」の型で全型番を生成しました（2026-12-15）。全型番のアートボードは、分類ごとの頁に分けてキャンバス「7400SeriesCollection 端子図（01〜08）」（https://claude.ai/artifact/9fCbtNF55HPTcULvL1Ygd4）と「7400SeriesCollection 端子図（09〜99）」（https://claude.ai/artifact/BQJXnRdUFKU2R8YiDaxWet）に置いています。同じ PNG を 7400SeriesCollection の使用例の `pinout.png` にも使います。
 
 - 図の下の 1 行に、実型番・外形・資料・PDF の頁・読み取り信頼度を書いています。資料の版や頁は `pinouts.json` の記載に従います。
 - 入力は白の矢印、出力は外向きの矢印、入出力は両向き、制御（クロック・許可・選択・クリアなど）は水色の破線、電源と GND は丸止め、NC は破線です。負論理は上線で示します。オープンコレクタ（CMOS ではオープンドレイン）の出力には OC（OD）と書きます。
 - 金の線と英字の印は、7400SeriesCollection の使用例の配線で使う端子です。同じ英字の端子どうしをつなぐ指示ではありません。
 - 制御端子の色分けは、端子名からの自動判定に、一部の型番だけ手で調整した結果を重ねたものです。端子の機能の正本は各資料です。
+- 書体は、配線例・注意書き・電源の行でも、型番・信号名・論理レベル（H・L）・NC をでんきチップ、それ以外の文と単位付きの値をマルミーニャにそろえています。
 - 図を直すときは `pinouts.json` かキャンバスの型を直してから生成し直します。PNG を画像編集で直しません。書き出しは 2 倍（幅 2256 px）で、64 色に減色しています。
 
 ## 機能モデル図（`parts/<型番>/model.png`）
