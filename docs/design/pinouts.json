@@ -1,0 +1,59 @@
+[
+  {
+    "part": "74x33",
+    "manufacturer": "TI",
+    "variant": "SN74ALS33AN",
+    "package": "PDIP-14",
+    "document": "SDAS034C, 2009-02",
+    "pages": "p.1",
+    "checked": "2026-12-15",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/sdas034c/sdas034c.pdf",
+    "page": 1,
+    "wires": [
+      "1|1Y を抵抗でプルアップ",
+      "2,3|1A と 1B を共に L にする",
+      "1,2|1Y は H。1A を H にすると 1Y は L"
+    ],
+    "note": "1Y はオープンコレクタ出力。両入力が L のとき出力段は解放され、外付けの抵抗で H になる。",
+    "pins": "1:1Y:open_collector 2:1A:input 3:1B:input 4:2Y:open_collector 5:2A:input 6:2B:input 7:GND:ground 8:3A:input 9:3B:input 10:3Y:open_collector 11:4A:input 12:4B:input 13:4Y:open_collector 14:VCC:power"
+  },
+  {
+    "part": "74x276",
+    "manufacturer": "TI",
+    "variant": "SN74276N",
+    "package": "PDIP-20",
+    "document": "DL-S 7612460, 1976-10",
+    "pages": "印刷 p.7-401 / PDF p.658",
+    "checked": "2026-12-15",
+    "confidence": 92,
+    "url": "https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1981_TI_The_TTL_Data_Book_For_Design_Engineers_2ed.pdf",
+    "page": 658,
+    "wires": [
+      "1,11|/CLR と /PRE は共に H",
+      "2,4|1J と /1K を共に H にする",
+      "3,5|1CLK の立下りで 1Q が H",
+      "2,4,3|両入力を L にして次の立下りでリセット"
+    ],
+    "note": "K は負論理。/CLR と /PRE は全 4 回路に共通で同時に L にしない。",
+    "pins": "1:/CLR:input 2:1J:input 3:1CLK:input 4:/1K:input 5:1Q:output 6:2Q:output 7:/2K:input 8:2CLK:input 9:2J:input 10:GND:ground 11:/PRE:input 12:3J:input 13:3CLK:input 14:/3K:input 15:3Q:output 16:4Q:output 17:/4K:input 18:4CLK:input 19:4J:input 20:VCC:power"
+  },
+  {
+    "part": "74x1034",
+    "manufacturer": "TI",
+    "variant": "SN74AS1034AN",
+    "package": "PDIP-14",
+    "document": "SDAS053B, 1995-01",
+    "pages": "p.1",
+    "checked": "2026-12-15",
+    "confidence": 95,
+    "url": "https://www.ti.com/lit/ds/symlink/sn74as1034a.pdf",
+    "page": 1,
+    "wires": [
+      "1|1A を L から H に切り替える",
+      "2|1Y が L から H に変わることを確認"
+    ],
+    "note": "非反転の独立した 6 回路。各 Y は対応する A と同じ論理値を出力する。",
+    "pins": "1:1A:input 2:1Y:output 3:2A:input 4:2Y:output 5:3A:input 6:3Y:output 7:GND:ground 8:4Y:output 9:4A:input 10:5Y:output 11:5A:input 12:6Y:output 13:6A:input 14:VCC:power"
+  }
+]
