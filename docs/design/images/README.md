@@ -44,3 +44,11 @@
 | `parts/74x414/irq_priority.png` | FigIrq414 | `74x414.md` |
 | `parts/74x764/dual_port_dram.png` | FigDual764 | `74x764.md`・`74x765.md` |
 | `parts/74x700/drivers_polarity.png` | FigDrv700 | `74x700.md`・`74x730.md`・`74x731.md`・`74x734.md` |
+| `parts/74x334/pla_outputs.png` | FigPla334 | `74x334.md`・`74x336.md` |
+| `parts/74x306/gtlp_boundary.png` | Fig306Gtlp | `74x306.md` |
+| `parts/74x361/bubble_timing.png` | Fig361Bubble | `74x361.md` |
+| `parts/74x383/oc_register.png` | Fig383Reg | `74x383.md` |
+| `parts/74x658/parity_direction.png` | Fig658Parity | `74x658.md`・`74x659.md`・`74x664.md`・`74x665.md` |
+| `parts/74x679/address_compare.png` | Fig679Addr | `74x679.md`・`74x680.md` |
+| `parts/74x690/count_register.png` | Fig690CntReg | `74x690.md`・`74x691.md`・`74x692.md`・`74x693.md` |
+| `parts/74x274/multiply_4x4.png` | Fig274Mult | `74x274.md` |
