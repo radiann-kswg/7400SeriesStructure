@@ -260,7 +260,7 @@
     "pages": "p.1",
     "checked": "2026-12-10",
     "confidence": 95,
-    "url": "https://www.ti.com/lit/ds/symlink/sn74als33a.pdf",
+    "url": "https://www.ti.com/lit/ds/sdas034c/sdas034c.pdf#page=1",
     "pinLayout": "1Y:output 1A:input 1B:input 2Y:output 2A:input 2B:input GND:ground 3A:input 3B:input 3Y:output 4A:input 4B:input 4Y:output VCC:power"
   },
   {
@@ -2120,7 +2120,7 @@
     "pages": "p.1",
     "checked": "2026-12-10",
     "confidence": 95,
-    "url": "https://www.ti.com/lit/ds/symlink/sn74as1034a.pdf",
+    "url": "https://www.ti.com/lit/ds/symlink/sn74as1034a.pdf#page=1",
     "pinLayout": "1A:input 1Y:output 2A:input 2Y:output 3A:input 3Y:output GND:ground 4Y:output 4A:input 5Y:output 5A:input 6Y:output 6A:input VCC:power"
   },
   {

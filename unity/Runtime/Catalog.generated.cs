@@ -234,7 +234,7 @@ namespace RadianN.Logic7400
                     "OR|8|9 10",
                     "OR|11|12 13",
                 }, (Level)2),
-            new Model("74x33", "TI SN74ALS33AN PDIP-14, SDAS034C, 2009-02 p.1; reviewed 2026-12-10 (95%); https://www.ti.com/lit/ds/symlink/sn74als33a.pdf",
+            new Model("74x33", "TI SN74ALS33AN PDIP-14, SDAS034C, 2009-02 p.1; reviewed 2026-12-10 (95%); https://www.ti.com/lit/ds/sdas034c/sdas034c.pdf#page=1",
                 new[] { "1|1Y|output", "2|1A|input", "3|1B|input", "4|2Y|output", "5|2A|input", "6|2B|input", "7|GND|ground", "8|3A|input", "9|3B|input", "10|3Y|output", "11|4A|input", "12|4B|input", "13|4Y|output", "14|VCC|power" },
                 new[]
                 {
@@ -5820,7 +5820,7 @@ namespace RadianN.Logic7400
                     "OR|8|9 10",
                     "OR|11|12 13",
                 }, (Level)2),
-            new Model("74x1034", "TI SN74AS1034AN PDIP-14, SDAS053B, 1995-01 p.1; reviewed 2026-12-10 (95%); https://www.ti.com/lit/ds/symlink/sn74as1034a.pdf",
+            new Model("74x1034", "TI SN74AS1034AN PDIP-14, SDAS053B, 1995-01 p.1; reviewed 2026-12-10 (95%); https://www.ti.com/lit/ds/symlink/sn74as1034a.pdf#page=1",
                 new[] { "1|1A|input", "2|1Y|output", "3|2A|input", "4|2Y|output", "5|3A|input", "6|3Y|output", "7|GND|ground", "8|4Y|output", "9|4A|input", "10|5Y|output", "11|5A|input", "12|6Y|output", "13|6A|input", "14|VCC|power" },
                 new[]
                 {
