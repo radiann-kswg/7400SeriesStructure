@@ -1,4 +1,4 @@
-# AGENTS.md — 7400SeriesStructures（全エージェント共通指示）
+# AGENTS.md — 7400SeriesStructure（全エージェント共通指示）
 
 7400 シリーズ IC の **電気電子回路構造** を、ロジックファミリ別の物理構造（トランジスタレベル）と、型番横断で使い回せる「構造の型」（ゲートレベル）としてまとめる資料リポジトリ。
 [7400SeriesCollection](https://github.com/radiann-kswg/7400SeriesCollection) に `structures/` サブモジュールとして同梱されるが、単独の読み物としても成立させる。
