@@ -1,3 +1,5 @@
+<a href="https://github.com/radiann-kswg/LustrousTechnica_Instrument"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/brand/LustrousTechnica-Instrument-light.svg"><img src="docs/brand/LustrousTechnica-Instrument.svg" alt="LustrousTechnica Instrument" width="64" align="right"></picture></a>
+
 # 7400SeriesStructure — 7400 シリーズ IC の回路構造
 
 **7400 シリーズ汎用ロジック IC の中身の構造を、ゲートレベルとトランジスタレベルの 2 つの深さで読むための資料です。**
@@ -150,3 +152,5 @@ MIT License（[LICENSE](LICENSE)）。文書・KiCAD ファイル・SVG・スク
 - `lib/structures.kicad_sym` のシンボルは `scripts/gen_lib.py` で一から描いたもので、KiCAD 標準ライブラリから派生していません。
 - 図（`.kicad_sch` と SVG）には KiCAD 標準ライブラリの `Device` / `power` シンボル（抵抗・ダイオード・MOSFET・電源記号）が埋め込まれます。KiCAD ライブラリは CC-BY-SA 4.0 ですが、ライブラリを使った設計物と生成ファイルには同ライセンスの第 3 条を適用しない例外が付いているので、図は MIT のまま配布できます（[KiCAD ライブラリのライセンス](https://www.kicad.org/libraries/license/)）。
 - 回路図はメーカーの資料を参照して描き直したもので、出典を各 README に記載しています。
+
+ラストラステクニカ・インストゥルメントのロゴ（[`docs/brand/`](docs/brand/README.md)）はこのリポジトリの MIT License の対象に含まず、[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.ja) で提供します。
