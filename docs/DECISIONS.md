@@ -36,10 +36,12 @@ Collection 側の作業ログ `work-in-progress/2026-10-08_structures_submodule_
 
 型番別資料の拡充（2026-12-15）: [型番索引](../parts/README.md) で Collection の全 743 件と既存の図鑑外 3 件を扱う。メーカーの図を読み取った範囲と、資料が不足し判断を保留した箇所は各記事に記す。[照合記録](2026-12-15_part_references.md) も参照。
 
+素子図の追加（2026-12-26、[Issue #2](https://github.com/radiann-kswg/7400SeriesStructure/issues/2) の照合から）: `families/ttl_std/` と `families/ttl_ls/` に反転（'04 / 'LS04）と 2 入力 NOR（'02 / 'LS02）、`families/cmos_hc/` に 2 入力 NOR（74HC02）、オープンドレイン NAND（74HC03）、3 ステートバッファ（74HC244）の計 7 図。TI Standard TTL Logic Data Book（1988）印刷 p.2-14・p.2-26 と Toshiba TC74HC Series データブック（1986）印刷 p.16・p.20・p.311 で照合。`families/` の全 24 図が `scripts/verify_logic.py` で 0 failure。真理値は、書き出したネットリストを一般的な素子モデルで ngspice（KiCAD 同梱）にかけて全入力の組で確認した（電気特性の確認ではない）。演算子から図を引く索引 [`families/r48.json`](../families/r48.json) と照合の試験 `tests/r48.mjs` を追加（読み方は [R48](R48.md)）。
+
 未着手・保留:
 
 - 型番専用の図（`parts/` 配下の `.kicad_sch`）はまだ無い。74x23・74x182・74x93・74x595 は対応する `patterns/` の図で代用している。データシートの論理図に忠実な専用図（74HC74 のトランスミッションゲート構成、74HC377 のクロックゲート、74x182 の AND-OR-INVERT 網など）を足すときは、`export_svg.py` / `verify_logic.py` の走査対象に `parts/` を加える。
 - 読み取り信頼度が 85〜88% の項目（74x23 のエキスパンダ接続先、74x82 / 74x182 / 74x381 / 74x385 の積項、74x189 / 74x227 のブロック）は、各 `parts/*.md` の「一次資料で確認したこと」に範囲を書いてある。細部を本文に足す前に再読する。
-- `patterns/` の「図なし」の残り: TTL の NOR の作り方（03。トランジスタレベルなので一次資料が要る）、相補出力素子（04。遅延の揃え方が要点で論理図では表せない）、FIFO（12。図が大きくなる）。
+- `patterns/` の「図なし」の残り: 相補出力素子（04。遅延の揃え方が要点で論理図では表せない）、FIFO（12。図が大きくなる）。
 - `families/` の残り: ttl_f、cmos_ahc / act、bicmos_abt（手元のデータシートにトランジスタレベルの図が無い）。74AS00 の図（NSC AN-476 Figure 5）は読み取り信頼度が 85% 未満なので保留。
 - TI SCLA011 の Figure 6（HC / HCT の入力段の寸法）は PDF を入手して目視で再確認する。
