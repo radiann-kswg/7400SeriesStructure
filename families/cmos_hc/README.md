@@ -33,7 +33,7 @@
 
 入力側と出力側のトランジスタが分かれているのは [74HC04](#インバータ全体74hc04-の-1-ゲート分) と同じ。
 
-出典: Toshiba Logic TC74HC Series データブック（1986）印刷 p.13（PDF p.14）の TC74HC00（参照日 2026-12-26、読み取り信頼度 95%）。原図の NAND は、直列の順を入れ替えた 2 組が並列になっている。論理は同じなので 1 組だけ描いた。入力保護は省いた。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。
+出典: Toshiba Logic TC74HC Series データブック（1986）印刷 p.13（[PDF p.14](https://bitsavers.org/components/toshiba/_dataBook/1986_Toshiba_Logic_TC74HC_Series.pdf#page=14)）の TC74HC00（参照日 2026-12-26、読み取り信頼度 95%）。原図の NAND は、直列の順を入れ替えた 2 組が並列になっている。論理は同じなので 1 組だけ描いた。入力保護は省いた。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。
 
 ## 2 入力 NOR（74HC02 の 1 ゲート分）
 
@@ -49,7 +49,7 @@ NOR を 1 段で作るなら PMOS 直列・NMOS 並列（NAND の裏返し）に
 
 P-ch はキャリアの移動度が低くオン抵抗が大きいので、直列にするなら N-ch の方が小さい面積で済む（一般論）。入力側と出力側のトランジスタが分かれているのは [74HC04](#インバータ全体74hc04-の-1-ゲート分) と同じ。
 
-出典: Toshiba Logic TC74HC Series データブック（1986）印刷 p.16（PDF p.17）の TC74HC02 "CIRCUIT SCHEMATIC (PER GATE)"（参照日 2026-12-26、読み取り信頼度 95%）。原図の NAND は、直列の順を入れ替えた 2 組が並列になっている。論理は同じなので 1 組だけ描いた。入力保護は省いた。Philips 74HC02（1990-12）p.3 Fig.5 も同じ段構成。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。
+出典: Toshiba Logic TC74HC Series データブック（1986）印刷 p.16（[PDF p.17](https://bitsavers.org/components/toshiba/_dataBook/1986_Toshiba_Logic_TC74HC_Series.pdf#page=17)）の TC74HC02 "CIRCUIT SCHEMATIC (PER GATE)"（参照日 2026-12-26、読み取り信頼度 95%）。原図の NAND は、直列の順を入れ替えた 2 組が並列になっている。論理は同じなので 1 組だけ描いた。入力保護は省いた。Philips 74HC02（1990-12）p.3 Fig.5 も同じ段構成。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。
 
 ## 入力保護回路
 
@@ -104,7 +104,7 @@ P-ch はキャリアの移動度が低くオン抵抗が大きいので、直列
 | N4 | 出力。A·B = H のときだけオンになって Y を L に引く。上側の P-ch が無いので、それ以外は開放（Z）。H は外付けのプルアップで作る |
 | D1 | Y から VCC へのダイオード。Y を VCC より高い電圧へプルアップすると電流が流れる。**TTL の 74x06 / 07 のような高い電圧へのレベル変換には使えない** |
 
-出典: Toshiba Logic TC74HC Series データブック（1986）印刷 p.20（PDF p.21）の TC74HC03 "CIRCUIT DIAGRAM (PER GATE)"（参照日 2026-12-26、読み取り信頼度 95%）。入力保護は省いた。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。
+出典: Toshiba Logic TC74HC Series データブック（1986）印刷 p.20（[PDF p.21](https://bitsavers.org/components/toshiba/_dataBook/1986_Toshiba_Logic_TC74HC_Series.pdf#page=21)）の TC74HC03 "CIRCUIT DIAGRAM (PER GATE)"（参照日 2026-12-26、読み取り信頼度 95%）。入力保護は省いた。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。
 
 ## 3 ステート出力（74HC244 の 1 回路分）
 
@@ -122,7 +122,7 @@ P-ch はキャリアの移動度が低くオン抵抗が大きいので、直列
 
 出力を切る考え方は [TTL の 3 ステート](../ttl_std/README.md#3-ステート74x125--126--240-系など) と同じで、上下のトランジスタを同時に切る。反転形の 74HC240 は、A の前に反転段が 1 つ増える。
 
-出典: Toshiba Logic TC74HC Series データブック（1986）印刷 p.311（PDF p.312）の TC74HC240 / 241 / 244 "CIRCUIT SCHEMATIC (1/8 PACKAGE)"（参照日 2026-12-26、読み取り信頼度 93%）。入力保護は省いた。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。
+出典: Toshiba Logic TC74HC Series データブック（1986）印刷 p.311（[PDF p.312](https://bitsavers.org/components/toshiba/_dataBook/1986_Toshiba_Logic_TC74HC_Series.pdf#page=312)）の TC74HC240 / 241 / 244 "CIRCUIT SCHEMATIC (1/8 PACKAGE)"（参照日 2026-12-26、読み取り信頼度 93%）。入力保護は省いた。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。
 
 ## トランスミッションゲート（アナログスイッチ）
 

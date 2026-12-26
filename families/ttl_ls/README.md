@@ -29,7 +29,7 @@
 
 NAND の入力ダイオードとクランプを 1 本ずつにしたもの（D1 と D3 が残る）。Q1 以降と抵抗値は同じ。
 
-出典: TI Standard TTL Logic Data Book（1988）印刷 p.2-26（PDF p.89）の 'LS04 回路（参照日 2026-12-26、読み取り信頼度 93%）。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。
+出典: TI Standard TTL Logic Data Book（1988）印刷 p.2-26（[PDF p.89](https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1988_TI_Standard_TTL_Logic_Data_Book.pdf#page=89)）の 'LS04 回路（参照日 2026-12-26、読み取り信頼度 93%）。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。
 
 ## 2 入力 NOR（74LS02 の 1 ゲート分）
 
@@ -44,7 +44,7 @@ NAND の入力ダイオードとクランプを 1 本ずつにしたもの（D1 
 | R4A / R4B（各 10 kΩ） | Q1A / Q1B のベース–エミッタ間の抵抗。NAND の 12 kΩ と値が違う |
 | Q2 / Q3 / Q4 / Q5、R3・R5〜R7、D5 / D6 | 出力段。NAND と同じ |
 
-出典: TI Standard TTL Logic Data Book（1988）印刷 p.2-14（PDF p.77）"schematics (each gate)" の 'LS02 回路（参照日 2026-12-26、読み取り信頼度 93%）。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。
+出典: TI Standard TTL Logic Data Book（1988）印刷 p.2-14（[PDF p.77](https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1988_TI_Standard_TTL_Logic_Data_Book.pdf#page=77)）"schematics (each gate)" の 'LS02 回路（参照日 2026-12-26、読み取り信頼度 93%）。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。
 
 ## 入力段の 2 形式
 
