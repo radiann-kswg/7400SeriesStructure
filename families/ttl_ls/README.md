@@ -23,6 +23,29 @@
 
 出典: TI Standard TTL Logic Data Book（1988）印刷 p.2-4（PDF p.67）"schematics (each gate)" の 'LS00 回路（参照日 2026-11-23、読み取り信頼度 93%）。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。同書 p.2-54 の 'LS10（3 入力 NAND）は入力ダイオードが 3 本になるだけで、抵抗値は同じ。
 
+## 反転（74LS04 の 1 ゲート分）
+
+![74LS inverter](svg/inverter.svg)
+
+NAND の入力ダイオードとクランプを 1 本ずつにしたもの（D1 と D3 が残る）。Q1 以降と抵抗値は同じ。
+
+出典: TI Standard TTL Logic Data Book（1988）印刷 p.2-26（PDF p.89）の 'LS04 回路（参照日 2026-12-26、読み取り信頼度 93%）。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。
+
+## 2 入力 NOR（74LS02 の 1 ゲート分）
+
+![74LS NOR gate](svg/nor_gate.svg)
+
+[標準 TTL の NOR](../ttl_std/README.md#2-入力-nor74x02-の-1-ゲート分) と同じく、入力ごとに入力段と位相分割のトランジスタを持ち、位相分割段を並列につなぐ。
+
+| 要素 | 役割 |
+|---|---|
+| D1A / D1B + R1A / R1B（各 20 kΩ）、D2A / D2B | 入力ごとのダイオード入力とクランプ |
+| Q1A ∥ Q1B + R2 8 kΩ | 並列の位相分割段。どちらかがオンなら Y = L |
+| R4A / R4B（各 10 kΩ） | Q1A / Q1B のベース–エミッタ間の抵抗。NAND の 12 kΩ と値が違う |
+| Q2 / Q3 / Q4 / Q5、R3・R5〜R7、D5 / D6 | 出力段。NAND と同じ |
+
+出典: TI Standard TTL Logic Data Book（1988）印刷 p.2-14（PDF p.77）"schematics (each gate)" の 'LS02 回路（参照日 2026-12-26、読み取り信頼度 93%）。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。
+
 ## 入力段の 2 形式
 
 ### ダイオード入力

@@ -72,12 +72,12 @@
 
 | ディレクトリ | ファミリ | 図と解説 |
 |---|---|---|
-| [`families/ttl_std/`](families/ttl_std/README.md) | 標準 TTL（74） | 74x00 1 ゲート分の全体図、トーテムポール出力、オープンコレクタ出力、3 ステート出力、シュミットトリガインバータ（7414） |
+| [`families/ttl_std/`](families/ttl_std/README.md) | 標準 TTL（74） | 74x00・74x02・74x04 1 ゲート分の全体図、トーテムポール出力、オープンコレクタ出力、3 ステート出力、シュミットトリガインバータ（7414） |
 | [`families/ttl_h/`](families/ttl_h/README.md) | 74H | 74H00 1 ゲート分の全体図、標準 TTL / 74S との比較 |
 | [`families/ttl_als/`](families/ttl_als/README.md) | 74ALS / 74AS | 74ALS00 1 ゲート分の全体図（PNP 入力）、74AS の追加回路の解説 |
 | [`families/ttl_s/`](families/ttl_s/README.md) | 74S | 74S00 1 ゲート分の全体図、3 ファミリの比較 |
-| [`families/ttl_ls/`](families/ttl_ls/README.md) | 74LS | 74LS00 1 ゲート分の全体図、PNP 入力、シュミットトリガインバータ（74LS14） |
-| [`families/cmos_hc/`](families/cmos_hc/README.md) | 74HC | CMOS NAND（相補 MOS）、入力保護回路、バッファ付きインバータ（74HC04）、トランスミッションゲート（74HC4066） |
+| [`families/ttl_ls/`](families/ttl_ls/README.md) | 74LS | 74LS00・74LS02・74LS04 1 ゲート分の全体図、PNP 入力、シュミットトリガインバータ（74LS14） |
+| [`families/cmos_hc/`](families/cmos_hc/README.md) | 74HC | CMOS NAND（相補 MOS）、NOR（74HC02）、入力保護回路、バッファ付きインバータ（74HC04）、オープンドレイン（74HC03）、3 ステートバッファ（74HC244）、トランスミッションゲート（74HC4066） |
 | [`families/cmos_hcu/`](families/cmos_hcu/README.md) | 74HCU | アンバッファインバータ（74HCU04）と水晶発振・リニアアンプでの使い道 |
 | [`families/cmos_hct/`](families/cmos_hct/README.md) | 74HCT | 入力段の寸法と TTL しきい値、ΔI_CC |
 
