@@ -447,7 +447,39 @@ def _serial(sim):
     return n
 
 
+def _edge_dff(edge, preset_clear):
+    """D flip-flop triggered on the given CLK level change. One input changes at a time and the gates
+    may answer in any order, so a figure that only works when one gate is faster fails."""
+    def run(sim):
+        q, n = None, 0
+        def put(net, value):
+            sim.apply_any_order({net: value})
+        def check(expected, why):
+            nonlocal n
+            assert (sim.get("Q"), sim.get("~{Q}")) == expected, (why, sim.get("Q"), sim.get("~{Q}"), expected); n += 1
+        sim.apply({"D": 0, "CLK": 1 - edge, **({"~{PRE}": 1, "~{CLR}": 1} if preset_clear else {})})
+        for d in (0, 1, 1, 0, 0, 1, 0):
+            put("D", d)
+            if q is not None: check((q, 1 - q), "D alone")
+            put("CLK", edge); q = d; check((q, 1 - q), "active edge")
+            put("D", 1 - d); check((q, 1 - q), "D after the edge")
+            put("CLK", 1 - edge); check((q, 1 - q), "other edge")
+        if preset_clear:
+            for clk, d in itertools.product((0, 1), repeat=2):
+                put("CLK", clk); put("D", d)
+                for net, value in (("~{PRE}", 1), ("~{CLR}", 0)):
+                    put(net, 0); check((value, 1 - value), net + " low")
+                    put(net, 1); check((value, 1 - value), net + " released")
+                sim.apply({"~{PRE}": 0, "~{CLR}": 0}); check((1, 1), "both low")
+                put("~{CLR}", 1); check((1, 0), "~{CLR} released first"); put("~{PRE}", 1)
+        return n
+    return run
+
+
 SPECS = {
+    "patterns/05_flipflops_latches/d_flipflop_edge.kicad_sch": _edge_dff(1, False),
+    "patterns/05_flipflops_latches/d_flipflop_preset_clear.kicad_sch": _edge_dff(1, True),
+    "patterns/05_flipflops_latches/d_flipflop_falling_edge.kicad_sch": _edge_dff(0, True),
     "patterns/01_buffers_inverters/buffer_three_state.kicad_sch": _bus,
     "patterns/02_nand_and_gates/and_from_nand.kicad_sch": comb("AB", {"Y": lambda e: e["A"] & e["B"]}),
     "patterns/02_nand_and_gates/and_or_invert.kicad_sch": comb("ABCD", {"Y": lambda e: 1 - (e["A"] & e["B"] | e["C"] & e["D"])}),

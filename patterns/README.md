@@ -8,7 +8,7 @@
 | [`02_nand_and_gates/`](02_nand_and_gates/README.md) | AND = NAND + 反転、AND-OR-INVERT | 2 |
 | [`03_nor_or_gates/`](03_nor_or_gates/README.md) | ド・モルガン、ストローブ付き NOR | 2 |
 | [`04_xor_xnor_gates/`](04_xor_xnor_gates/README.md) | NAND 4 個の XOR、制御付き反転 | 1 |
-| [`05_flipflops_latches/`](05_flipflops_latches/README.md) | ~S~R ラッチ → D ラッチ → エッジトリガ D-FF | 3 |
+| [`05_flipflops_latches/`](05_flipflops_latches/README.md) | ~S~R ラッチ → D ラッチ → エッジトリガ D-FF | 5 |
 | [`06_encoders_decoders/`](06_encoders_decoders/README.md) | 2 → 4 デコーダ、ツリー構成、プライオリティエンコーダ | 3 |
 | [`07_data_selectors_mux_demux/`](07_data_selectors_mux_demux/README.md) | AND-OR 型マルチプレクサ | 1 |
 | [`08_counters/`](08_counters/README.md) | リップルカウンタ、同期カウンタ（Collection の 14 に分類される 74x160 / 190 番台もここ） | 2 |

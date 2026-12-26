@@ -362,33 +362,54 @@ def d_latch(s):
     s.wire((101.6, 66.04), (101.6, 38.1), (71.12, 38.1), (71.12, g3["A"][1]), g3["A"])
     s.text("Gated D latch: while EN=1, Q follows D (transparent); EN=0 holds. G3/G4 are the ~{S}~{R} latch of the previous figure.", 25.4, 83.82)
 
-def d_flipflop(s):
-    # classic 6-NAND positive-edge-triggered D flip-flop (74x74 core without preset/clear)
-    g1 = nand2(s, "G1", 50.8, 40.64); g2 = nand2(s, "G2", 50.8, 55.88)
-    g3 = nand2(s, "G3", 50.8, 71.12); g4 = nand2(s, "G4", 50.8, 86.36)
-    g5 = nand2(s, "G5", 86.36, 55.88); g6 = nand2(s, "G6", 86.36, 71.12)
-    # labels carry the cross connections; wires only for short local runs
+def _d_flipflop(s, preset_clear, falling, note):
+    """6-NAND edge-triggered D flip-flop. G3 also reads n4: with two inputs only, a rising edge with
+    D = 1 would be captured correctly only if G2 were faster than G3."""
     def lab(pin, name, side="left"):
+        # labels carry the cross connections; wires only for short local runs
         dx = -5.08 if side == "left" else 5.08
         s.wire(pin, (pin[0] + dx, pin[1])); s.label(name, pin[0] + dx, pin[1], side=side)
-    lab(g1["A"], "n2"); lab(g1["B"], "n4"); lab(g1["Y"], "n1", "right")
-    lab(g2["A"], "n1"); lab(g2["B"], "CLK"); lab(g2["Y"], "n2", "right")
-    lab(g3["A"], "n2"); lab(g3["B"], "CLK"); lab(g3["Y"], "n3", "right")
-    lab(g4["A"], "n3"); lab(g4["B"], "D"); lab(g4["Y"], "n4", "right")
-    lab(g5["A"], "n2"); lab(g5["B"], "~{Q}"); lab(g5["Y"], "Q", "right")
-    lab(g6["A"], "Q"); lab(g6["B"], "n3"); lab(g6["Y"], "~{Q}", "right")
-    s.text("Positive-edge-triggered D flip-flop, 6-NAND form (core of 74x74; ~{PRE}/~{CLR} omitted).\\nG1-G4 sample D on the rising edge of CLK; G5/G6 are the output ~{S}~{R} latch. Net labels replace long wires.", 25.4, 99.06)
+    ck = "~{CLK}" if falling else "CLK"
+    pre, clr = (["~{PRE}"], ["~{CLR}"]) if preset_clear else ([], [])
+    for i, (x, y, inputs, out) in enumerate((
+            (50.8, 40.64, pre + ["n4", "n2"], "n1"), (50.8, 55.88, ["n1"] + clr + [ck], "n2"),
+            (50.8, 71.12, ["n2", ck, "n4"], "n3"), (50.8, 86.36, ["n3"] + clr + ["D"], "n4"),
+            (86.36, 55.88, pre + ["n2", "~{Q}"], "Q"), (86.36, 71.12, ["Q"] + clr + ["n3"], "~{Q}")), 1):
+        g = s.sym("structures:NAND%d" % len(inputs), "G%d" % i, "", x, y, ref_at=(x - 2.54, y - 5.08))
+        for pin, name in zip("ABC", inputs): lab(g[pin], name)
+        lab(g["Y"], out, "right")
+    if falling:
+        u = s.sym("structures:NOT", "U1", "", 86.36, 40.64, ref_at=(83.82, 37.34))
+        lab(u["I"], "CLK"); lab(u["O"], ck, "right")
+    s.text(note + "\\nG1-G4 sample D on the %s edge of CLK; G5/G6 are the output ~{S}~{R} latch. "
+           "Net labels replace long wires." % ("falling" if falling else "rising"), 25.4, 101.6)
+
+
+def d_flipflop(s):
+    _d_flipflop(s, False, False, "Positive-edge-triggered D flip-flop, 6-NAND form (core of 74x74; ~{PRE}/~{CLR} omitted).")
+
+
+def d_flipflop_preset_clear(s):
+    # TI Standard TTL Logic Data Book (1988) p.2-235, logic diagram of SN7474 / SN74LS74A / SN74S74
+    _d_flipflop(s, True, False, "Positive-edge-triggered D flip-flop with ~{PRE} and ~{CLR} (74x74 logic diagram).")
+
+
+def d_flipflop_falling_edge(s):
+    _d_flipflop(s, True, True, "Negative-edge-triggered form: U1 inverts CLK in front of the same six gates (textbook composition, not a part's circuit).")
+
 
 FIGS = [
     ("families/ttl_std/nand_gate.kicad_sch", 127, 101.6, "Standard TTL NAND gate (74x00)", ttl_nand),
     ("families/ttl_std/output_three_state.kicad_sch", 127, 101.6, "TTL three-state output", lambda s: ttl_nand(s, True)),
     ("families/ttl_std/output_totem_pole.kicad_sch", 101.6, 88.9, "TTL totem-pole output", ttl_totem_pole),
     ("families/ttl_std/output_open_collector.kicad_sch", 101.6, 83.82, "TTL open-collector output", ttl_open_collector),
-    ("families/cmos_hc/nand_gate.kicad_sch", 101.6, 101.6, "CMOS NAND gate (74HC00)", cmos_nand),
+    ("families/cmos_hc/nand_gate.kicad_sch", 101.6, 101.6, "CMOS NAND gate (single stage)", cmos_nand),
     ("families/cmos_hc/input_protection.kicad_sch", 101.6, 83.82, "CMOS input protection", cmos_input_protection),
     ("patterns/05_flipflops_latches/sr_latch_nand.kicad_sch", 101.6, 88.9, "SR latch (NAND)", sr_latch),
     ("patterns/05_flipflops_latches/d_latch.kicad_sch", 127, 88.9, "Gated D latch", d_latch),
     ("patterns/05_flipflops_latches/d_flipflop_edge.kicad_sch", 127, 106.68, "Edge-triggered D flip-flop", d_flipflop),
+    ("patterns/05_flipflops_latches/d_flipflop_preset_clear.kicad_sch", 127, 109.22, "D flip-flop with preset and clear", d_flipflop_preset_clear),
+    ("patterns/05_flipflops_latches/d_flipflop_falling_edge.kicad_sch", 127, 109.22, "Falling-edge D flip-flop", d_flipflop_falling_edge),
 ]
 
 import figures_ttl, figures_gates

@@ -66,6 +66,31 @@ class Sim:
             if not self._step(): return
         raise AssertionError("simulation does not settle")
 
+    def apply_any_order(self, env):
+        """Gate-only netlists: let the gates that have to change do so one at a time, in every possible
+        order (unknown gate delays, no wire delays). All orders must end in the same state."""
+        gates = []
+        for ref, (_, part) in self.comps.items():
+            fn = NOT if part == "NOT" else GATES[part[:-1]]
+            pins = "I" if part == "NOT" else "ABCD"[:int(part[-1])]
+            gates.append((self.pin_net[(ref, "O" if part == "NOT" else "Y")], fn, [self.pin_net[(ref, p)] for p in pins]))
+        self.forced.update(env)
+        names = sorted(self.val)
+        start = tuple(self.forced.get(n, self.val[n]) for n in names)
+        seen, todo, ends = {start}, [start], set()
+        while todo:
+            state = todo.pop(); val = dict(zip(names, state)); stable = True
+            for out, fn, nets in gates:
+                args = [val[n] for n in nets]
+                new = fn(args[0]) if fn is NOT else fn(args)
+                if new == val[out]: continue
+                stable = False
+                after = tuple(new if n == out else val[n] for n in names)
+                if after not in seen: seen.add(after); todo.append(after)
+            if stable: ends.add(state)
+        assert len(ends) == 1, "result depends on gate order after %s: %d outcomes" % (env, len(ends))
+        self.val = dict(zip(names, ends.pop()))
+
     def _step(self):
         v = lambda ref, pin: self.val[self.pin_net[(ref, pin)]]
         drive, state = {}, dict(self.state)

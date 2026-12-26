@@ -17,6 +17,10 @@ class Trace(Sim):
         super().apply(env)
         self.steps.append({"drive": env, "expect": {}})
 
+    def apply_any_order(self, env):
+        super().apply_any_order(env)
+        self.steps.append({"drive": env, "expect": {}})
+
     def get(self, net):
         value = super().get(net)
         self.steps[-1]["expect"][net] = 3 if value is None else value

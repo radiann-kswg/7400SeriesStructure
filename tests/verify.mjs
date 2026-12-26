@@ -271,6 +271,17 @@ vectors.push(
     { drive: { CLK: 0 }, expect: { Q: 0 } },
     { drive: { CLK: 1 }, expect: { Q: 1 } },
   ] },
+  ...[['d_flipflop_preset_clear', 1], ['d_flipflop_falling_edge', 0]].map(([id, edge]) => ({ id: 'pattern/' + id, steps: [
+    { drive: { D: 1, CLK: 1 - edge, '~{PRE}': 1, '~{CLR}': 0 }, expect: { Q: 0, '~{Q}': 1 } },
+    { drive: { '~{CLR}': 1 }, expect: { Q: 0, '~{Q}': 1 } },
+    { drive: { CLK: edge }, expect: { Q: 1, '~{Q}': 0 } },
+    { drive: { D: 0 }, expect: { Q: 1, '~{Q}': 0 } },
+    { drive: { CLK: 1 - edge }, expect: { Q: 1, '~{Q}': 0 } },
+    { drive: { CLK: edge }, expect: { Q: 0, '~{Q}': 1 } },
+    { drive: { '~{PRE}': 0 }, expect: { Q: 1, '~{Q}': 0 } },
+    { drive: { '~{CLR}': 0 }, expect: { Q: 1, '~{Q}': 1 } },
+    { drive: { '~{PRE}': 1 }, expect: { Q: 0, '~{Q}': 1 } },
+  ] })),
 );
 
 addCombinationalVectors(part, pins);
