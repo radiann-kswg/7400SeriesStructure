@@ -558,6 +558,22 @@ def hc_nor(s):
            "order swapped; one copy is shown. Input protection is omitted.", 25.4, 106.68)
 
 
+def hc_nand_buffered(s):
+    # one gate of TC74HC00 (Toshiba TC74HC Series data book 1986, p.13 "circuit schematic (per gate)")
+    s.autoj = True
+    w = s.wire
+    VCC, GND, Y = 33.02, 91.44, 55.88
+    node = _nand2(s, 1, 40.64, Y, "A", "B", VCC, GND)
+    i, o = _inv(s, 3, 83.82, Y, VCC, GND); w(node, i)
+    i, out = _inv(s, 4, 104.14, Y, VCC, GND); w(o, i)
+    w(out, (116.84, Y)); s.label("Y", 116.84, Y, side="right")
+    _rails(s, VCC, GND, 106.68)
+    s.text("74HC00, one gate as built by Toshiba: NAND, inverter, inverter.\\n"
+           "Two inversions leave the logic unchanged; the last stage drives Y.\\n"
+           "The original draws the series N-channel pair twice in parallel, with\\n"
+           "the order swapped. Input and output protection is omitted.", 25.4, 106.68)
+
+
 def hc_open_drain(s):
     # one gate of TC74HC03 (Toshiba TC74HC Series data book 1986, p.20 "circuit diagram (per gate)")
     s.autoj = True
@@ -630,6 +646,7 @@ FIGS = [
     ("families/ttl_ls/inverter.kicad_sch", 137.16, 124.46, "74LS inverter (74LS04)", ls_inverter),
     ("families/ttl_ls/nor_gate.kicad_sch", 147.32, 142.24, "74LS NOR gate (74LS02)", ls_nor),
     ("families/cmos_hc/nor_gate.kicad_sch", 172.72, 111.76, "CMOS NOR gate (74HC02)", hc_nor),
+    ("families/cmos_hc/nand_gate_buffered.kicad_sch", 132.08, 111.76, "CMOS NAND gate, three stages (74HC00)", hc_nand_buffered),
     ("families/cmos_hc/output_open_drain.kicad_sch", 132.08, 111.76, "CMOS open-drain NAND gate (74HC03)", hc_open_drain),
     ("families/cmos_hc/output_three_state.kicad_sch", 121.92, 137.16, "CMOS three-state buffer (74HC244)", hc_three_state),
 ]
@@ -688,6 +705,9 @@ NETS = {
     "families/cmos_hc/nor_gate.kicad_sch": [
         "P1.G N1.G", "P2.G N2.G", "P1.D N1.D P3.G N3.G", "P2.D N2.D P4.G N4.G", "P3.D P4.D N3.D P5.G N5.G",
         "N3.S N4.D", "P5.D N5.D", "P1.S P2.S P3.S P4.S P5.S", "N1.S N2.S N4.S N5.S"],
+    "families/cmos_hc/nand_gate_buffered.kicad_sch": [
+        "P1.G N1.G", "P2.G N2.G", "P1.D P2.D N1.D P3.G N3.G", "N1.S N2.D", "P3.D N3.D P4.G N4.G", "P4.D N4.D",
+        "P1.S P2.S P3.S P4.S", "N2.S N3.S N4.S"],
     "families/cmos_hc/output_open_drain.kicad_sch": [
         "P1.G N1.G", "P2.G N2.G", "P1.D P2.D N1.D P3.G N3.G", "N1.S N2.D", "P3.D N3.D N4.G", "N4.D D1.A",
         "P1.S P2.S P3.S D1.K", "N2.S N3.S N4.S"],

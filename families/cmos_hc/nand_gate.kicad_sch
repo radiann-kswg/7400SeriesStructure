@@ -4,7 +4,7 @@
   (generator_version "0.1")
   (uuid "ed635859-2ebf-5c11-afef-ea77e91a6930")
   (paper "User" 101.6 101.6)
-  (title_block (title "CMOS NAND gate (74HC00)") (rev "0.1") (company "7400SeriesStructures"))
+  (title_block (title "CMOS NAND gate (single stage)") (rev "0.1") (company "7400SeriesStructures"))
   (lib_symbols
     (symbol "Device:Q_NMOS"
     		(pin_numbers
