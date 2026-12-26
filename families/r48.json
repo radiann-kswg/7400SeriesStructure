@@ -1,0 +1,78 @@
+{
+  "virtualCatalog": "js/catalog.generated.mjs",
+  "families": {
+    "ttl_std": {
+      "gates": {
+        "NAND": { "inputs": 2, "example": "7400", "figure": "families/ttl_std/nand_gate.kicad_sch" },
+        "NOR": { "inputs": 2, "example": "7402", "figure": "families/ttl_std/nor_gate.kicad_sch" },
+        "NOT": { "inputs": 1, "example": "7404", "figure": "families/ttl_std/inverter.kicad_sch" }
+      },
+      "schmitt": {
+        "NOT": { "inputs": 1, "example": "7414", "figure": "families/ttl_std/schmitt_inverter.kicad_sch" }
+      },
+      "outputs": {
+        "OC": { "figure": "families/ttl_std/output_open_collector.kicad_sch" },
+        "TRI": { "logic": "NOT", "enable": "L", "figure": "families/ttl_std/output_three_state.kicad_sch" }
+      },
+      "details": ["families/ttl_std/output_totem_pole.kicad_sch"]
+    },
+    "ttl_h": {
+      "gates": {
+        "NAND": { "inputs": 2, "example": "74H00", "figure": "families/ttl_h/nand_gate.kicad_sch" }
+      }
+    },
+    "ttl_s": {
+      "gates": {
+        "NAND": { "inputs": 2, "example": "74S00", "figure": "families/ttl_s/nand_gate.kicad_sch" }
+      }
+    },
+    "ttl_ls": {
+      "gates": {
+        "NAND": { "inputs": 2, "example": "74LS00", "figure": "families/ttl_ls/nand_gate.kicad_sch" },
+        "NOR": { "inputs": 2, "example": "74LS02", "figure": "families/ttl_ls/nor_gate.kicad_sch" },
+        "NOT": { "inputs": 1, "example": "74LS04", "figure": "families/ttl_ls/inverter.kicad_sch" }
+      },
+      "schmitt": {
+        "NOT": { "inputs": 1, "example": "74LS14", "figure": "families/ttl_ls/schmitt_inverter.kicad_sch" }
+      },
+      "details": ["families/ttl_ls/input_pnp.kicad_sch"]
+    },
+    "ttl_als": {
+      "gates": {
+        "NAND": { "inputs": 2, "example": "74ALS00", "figure": "families/ttl_als/nand_gate.kicad_sch" }
+      }
+    },
+    "cmos_hc": {
+      "gates": {
+        "NAND": { "inputs": 2, "figure": "families/cmos_hc/nand_gate.kicad_sch" },
+        "NOR": { "inputs": 2, "example": "74HC02", "figure": "families/cmos_hc/nor_gate.kicad_sch" },
+        "NOT": { "inputs": 1, "example": "74HC04", "figure": "families/cmos_hc/buffered_inverter.kicad_sch" }
+      },
+      "outputs": {
+        "OC": { "logic": "NAND", "example": "74HC03", "figure": "families/cmos_hc/output_open_drain.kicad_sch" },
+        "TRI": { "logic": "BUF", "enable": "L", "example": "74HC244", "figure": "families/cmos_hc/output_three_state.kicad_sch" }
+      },
+      "switches": {
+        "TG": { "example": "74HC4066", "figure": "families/cmos_hc/transmission_gate.kicad_sch" }
+      },
+      "inputProtection": "families/cmos_hc/input_protection.kicad_sch"
+    },
+    "cmos_hcu": {
+      "gates": {
+        "NOT": { "inputs": 1, "example": "74HCU04", "figure": "families/cmos_hcu/unbuffered_inverter.kicad_sch" }
+      },
+      "inputProtection": "families/cmos_hcu/unbuffered_inverter.kicad_sch"
+    },
+    "cmos_hct": {
+      "details": ["families/cmos_hct/input_stage.kicad_sch"]
+    }
+  },
+  "patterns": {
+    "and_from_nand": { "operator": "AND", "inputs": 2, "components": { "NAND": 1, "NOT": 1 }, "fourState": true, "figure": "patterns/02_nand_and_gates/and_from_nand.kicad_sch" },
+    "or_from_nand": { "operator": "OR", "inputs": 2, "components": { "NOT": 2, "NAND": 1 }, "fourState": true, "figure": "patterns/03_nor_or_gates/or_from_nand.kicad_sch" },
+    "xor_from_nand": { "operator": "XOR", "inputs": 2, "components": { "NAND": 4 }, "fourState": true, "figure": "patterns/04_xor_xnor_gates/xor_from_nand.kicad_sch" },
+    "mux_2to1": { "operator": "MUX", "inputs": 3, "components": { "NOT": 1, "AND": 2, "OR": 1 }, "fourState": false, "figure": "patterns/07_data_selectors_mux_demux/mux_2to1.kicad_sch" },
+    "d_latch": { "operator": "LATCH", "inputs": 2, "components": { "NOT": 1, "NAND": 4 }, "fourState": true, "figure": "patterns/05_flipflops_latches/d_latch.kicad_sch" },
+    "d_flipflop_edge": { "operator": "RISE", "inputs": 2, "components": { "NAND": 6 }, "fourState": false, "figure": "patterns/05_flipflops_latches/d_flipflop_edge.kicad_sch" }
+  }
+}
