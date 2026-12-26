@@ -37,7 +37,10 @@ def main(filters):
                 assert os.path.exists(svg), svg
                 # drop the export timestamp kicad-cli puts in <title> so re-exports do not dirty git
                 s = open(svg, encoding="utf-8").read()
-                open(svg, "w", encoding="utf-8", newline="\n").write(re.sub(r" date \d{4}-\d\d-\d\dT[\d:]+ ", " ", s, count=1))
+                s = re.sub(r" date \d{4}-\d\d-\d\dT[\d:]+ ", " ", s, count=1)
+                # Omit KiCad's trailing blanks in SVG markup and CSS.
+                s = re.sub(r"[ \t]+(?=\n)", "", s)
+                open(svg, "w", encoding="utf-8", newline="\n").write(s)
                 print("ok", os.path.relpath(svg, ROOT))
                 done += 1
     print("%d svg exported" % done)

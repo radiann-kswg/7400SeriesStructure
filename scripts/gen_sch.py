@@ -224,7 +224,7 @@ def ttl_nand(s, three_state=False):
     # inputs & Q1 (emitters left, collector right, base up)
     q1 = s.sym("structures:Q_NPN_2E", "Q1", "", 55.88, 50.8, rot=270, ref_at=(49.53, 44.45), val_at=None, hide_ref=False)
     upper, lower = q1["E2"], q1["E1"]           # (48.26,53.34) / (48.26,55.88)
-    names = ("~{OE}", "A") if three_state else ("A", "B")
+    names = ("OE", "A") if three_state else ("A", "B")
     s.label(names[0], 25.4, upper[1]); s.wire((25.4, upper[1]), upper)
     s.label(names[1], 30.48, lower[1]); s.wire((30.48, lower[1]), lower)
     # input clamp diodes
@@ -266,7 +266,7 @@ def ttl_nand(s, three_state=False):
         s.wire(vcc2["1"], r4["1"])
         d5 = s.sym("Device:D", "D5", "", 83.82, 38.1, rot=270, ref_at=(85.7, 36.8), val_at=(85.7, 39.4))
         s.wire(d5["A"], (83.82, 45.72)); s.junction(83.82, 45.72)
-        s.label("~{OE}", d5["K"][0], d5["K"][1], side="right")
+        s.label("OE", d5["K"][0], d5["K"][1], side="right")
         s.text("Three-state output (simplified): OE low turns Q1 on -> Q2/Q4 off,\\nand pulls Q3 base low through D5 -> Q3 off. Y floats (Hi-Z).", 25.4, 95.25)
     else:
         s.wire(vcc["1"], (96.52, VCC_Y)); s.wire((96.52, VCC_Y), r4["1"])

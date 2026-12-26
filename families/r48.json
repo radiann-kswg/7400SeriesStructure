@@ -12,7 +12,7 @@
       },
       "outputs": {
         "OC": { "figure": "families/ttl_std/output_open_collector.kicad_sch" },
-        "TRI": { "logic": "NOT", "enable": "L", "figure": "families/ttl_std/output_three_state.kicad_sch" }
+        "TRI": { "logic": "NOT", "enable": "H", "figure": "families/ttl_std/output_three_state.kicad_sch" }
       },
       "details": ["families/ttl_std/output_totem_pole.kicad_sch"]
     },

@@ -30,7 +30,7 @@
 | Q2 + R2 1.6 kΩ + R3 1 kΩ | 位相分割段 |
 | Q3 + R4 130 Ω + D2 / Q4 | 上側 / 下側の出力 |
 
-出典: 上記 SDLS029C p.4 の '04 回路。TI Standard TTL Logic Data Book（1988）印刷 p.2-26（PDF p.89）の '04 も同じ回路と抵抗値（参照日 2026-12-26、読み取り信頼度 97%）。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。
+出典: 上記 SDLS029C p.4 の '04 回路。TI Standard TTL Logic Data Book（1988）印刷 p.2-26（[PDF p.89](https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1988_TI_Standard_TTL_Logic_Data_Book.pdf#page=89)）の '04 も同じ回路と抵抗値（参照日 2026-12-26、読み取り信頼度 97%）。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。
 
 ## 2 入力 NOR（74x02 の 1 ゲート分）
 
@@ -46,7 +46,7 @@ NAND が「1 個の Q1 に入力エミッタを並べる」のに対し、NOR �
 
 L 入力で吐き出す電流は、入力ごとに R1 があるので 1 本ずつ独立に流れる。NAND では全入力で R1 の 1 本を分け合う。
 
-出典: TI Standard TTL Logic Data Book（1988）印刷 p.2-14（PDF p.77）"schematics (each gate)" の '02 回路（参照日 2026-12-26、読み取り信頼度 95%）。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。
+出典: TI Standard TTL Logic Data Book（1988）印刷 p.2-14（[PDF p.77](https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1988_TI_Standard_TTL_Logic_Data_Book.pdf#page=77)）"schematics (each gate)" の '02 回路（参照日 2026-12-26、読み取り信頼度 95%）。素子の接続は `scripts/verify_logic.py` で図のネットリストと照合している。
 
 ## 出力段の 3 形式
 
@@ -65,6 +65,8 @@ L 入力で吐き出す電流は、入力ごとに R1 があるので 1 本ず�
 ### 3 ステート（74x125 / 126 / 240 系など）
 
 ![Three-state output](svg/output_three_state.svg)
+
+この簡略図で Q1 と D5 に入る OE は **H で許可、L で Hi-Z**。許可時の出力は A の反転。特定の IC の外部端子に対応させるときは、許可端子の極性と反転の有無を別々に照合する。
 
 トーテムポールに「両方のトランジスタを同時にオフにする」仕組みを足したもの。簡略図では、イネーブル入力を Q1 の追加エミッタとして受けて Q2・Q4 を切り、同時に D5 で Q3 のベースを引き下げて Q3 も切る。これで出力はハイインピーダンス（Hi-Z）になり、バスに複数の出力をぶら下げられる（簡略図は 1 入力なので反転バッファとして動く）。実際の型番ではイネーブル専用のゲート段を持つなど実装は様々だが、「Q3 のベースと Q2 のベースの両方を L に落とす」という考え方は共通。
 
