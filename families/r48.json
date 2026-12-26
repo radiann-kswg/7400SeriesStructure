@@ -44,7 +44,7 @@
     },
     "cmos_hc": {
       "gates": {
-        "NAND": { "inputs": 2, "figure": "families/cmos_hc/nand_gate.kicad_sch" },
+        "NAND": { "inputs": 2, "example": "74HC00", "figure": "families/cmos_hc/nand_gate_buffered.kicad_sch", "general": "families/cmos_hc/nand_gate.kicad_sch" },
         "NOR": { "inputs": 2, "example": "74HC02", "figure": "families/cmos_hc/nor_gate.kicad_sch" },
         "NOT": { "inputs": 1, "example": "74HC04", "figure": "families/cmos_hc/buffered_inverter.kicad_sch" }
       },
@@ -73,6 +73,8 @@
     "xor_from_nand": { "operator": "XOR", "inputs": 2, "components": { "NAND": 4 }, "fourState": true, "figure": "patterns/04_xor_xnor_gates/xor_from_nand.kicad_sch" },
     "mux_2to1": { "operator": "MUX", "inputs": 3, "components": { "NOT": 1, "AND": 2, "OR": 1 }, "fourState": false, "figure": "patterns/07_data_selectors_mux_demux/mux_2to1.kicad_sch" },
     "d_latch": { "operator": "LATCH", "inputs": 2, "components": { "NOT": 1, "NAND": 4 }, "fourState": true, "figure": "patterns/05_flipflops_latches/d_latch.kicad_sch" },
-    "d_flipflop_edge": { "operator": "RISE", "inputs": 2, "components": { "NAND": 6 }, "fourState": false, "figure": "patterns/05_flipflops_latches/d_flipflop_edge.kicad_sch" }
+    "d_flipflop_edge": { "operator": "RISE", "inputs": 2, "components": { "NAND": 6 }, "fourState": false, "figure": "patterns/05_flipflops_latches/d_flipflop_edge.kicad_sch" },
+    "d_flipflop_preset_clear": { "operator": "RISE", "inputs": 4, "components": { "NAND": 6 }, "fourState": false, "figure": "patterns/05_flipflops_latches/d_flipflop_preset_clear.kicad_sch" },
+    "d_flipflop_falling_edge": { "operator": "FALL", "inputs": 4, "components": { "NAND": 6, "NOT": 1 }, "fourState": false, "figure": "patterns/05_flipflops_latches/d_flipflop_falling_edge.kicad_sch" }
   }
 }

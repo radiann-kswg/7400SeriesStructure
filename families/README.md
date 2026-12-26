@@ -3,7 +3,7 @@
 | ディレクトリ | ファミリ | 状態 |
 |---|---|---|
 | [`ttl_std/`](ttl_std/README.md) | 標準 TTL（74） | NAND、[NOR](ttl_std/svg/nor_gate.svg)、[反転](ttl_std/svg/inverter.svg)、トーテムポール / オープンコレクタ / 3 ステート出力、シュミットトリガ（'14） |
-| [`cmos_hc/`](cmos_hc/README.md) | 74HC | NAND、[NOR](cmos_hc/svg/nor_gate.svg)、入力保護、バッファ付き反転、トランスミッションゲート、[オープンドレイン](cmos_hc/svg/output_open_drain.svg)、[3 ステート](cmos_hc/svg/output_three_state.svg) |
+| [`cmos_hc/`](cmos_hc/README.md) | 74HC | NAND（一般形と [3 段](cmos_hc/svg/nand_gate_buffered.svg)）、[NOR](cmos_hc/svg/nor_gate.svg)、入力保護、バッファ付き反転、トランスミッションゲート、[オープンドレイン](cmos_hc/svg/output_open_drain.svg)、[3 ステート](cmos_hc/svg/output_three_state.svg) |
 | [`cmos_hcu/`](cmos_hcu/README.md) | 74HCU | アンバッファインバータ（74HCU04） |
 | [`cmos_hct/`](cmos_hct/README.md) | 74HCT | 入力段の寸法としきい値（74HC との比較） |
 | [`ttl_s/`](ttl_s/README.md) | 74S | NAND 全体図、3 ファミリの比較表 |

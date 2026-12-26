@@ -46,14 +46,17 @@ for (const { components, figure } of Object.values(patterns)) {
 }
 
 // 型番の 1 回路と構造の型に同じ信号を順に与え、出力が一致するかを返す。
+// 鍵は演算子と入力数。/D は D の反転で、JK の K に与えて D 形として使う。
 const parts = {
-  AND: ['74x08', { 1: 'A', 2: 'B', 3: 'Y' }], OR: ['74x32', { 1: 'A', 2: 'B', 3: 'Y' }],
-  XOR: ['74x86', { 1: 'A', 2: 'B', 3: 'Y' }], MUX: ['74x157', { 1: 'S', 2: 'A', 3: 'B', 4: 'Y', 15: 'LOW' }],
-  LATCH: ['74x75', { 2: 'D', 13: 'EN', 16: 'Q' }],
-  RISE: ['74x74', { 1: 'HIGH', 2: 'D', 3: 'CLK', 4: 'HIGH', 5: 'Q' }],
+  'AND/2': ['74x08', { 1: 'A', 2: 'B', 3: 'Y' }], 'OR/2': ['74x32', { 1: 'A', 2: 'B', 3: 'Y' }],
+  'XOR/2': ['74x86', { 1: 'A', 2: 'B', 3: 'Y' }], 'MUX/3': ['74x157', { 1: 'S', 2: 'A', 3: 'B', 4: 'Y', 15: 'LOW' }],
+  'LATCH/2': ['74x75', { 2: 'D', 13: 'EN', 16: 'Q' }],
+  'RISE/2': ['74x74', { 1: 'HIGH', 2: 'D', 3: 'CLK', 4: 'HIGH', 5: 'Q' }],
+  'RISE/4': ['74x74', { 1: '~{CLR}', 2: 'D', 3: 'CLK', 4: '~{PRE}', 5: 'Q' }],
+  'FALL/4': ['74x112', { 1: 'CLK', 2: '/D', 3: 'D', 4: '~{PRE}', 5: 'Q', 15: '~{CLR}' }],
 };
-function same(operator, pattern, steps) {
-  const [part, pins] = parts[operator];
+const inputsOf = pins => Object.values(pins).filter(net => !['Y', 'Q', 'LOW', 'HIGH', '/D'].includes(net));
+function same([part, pins], pattern, steps) {
   const output = Object.values(pins).includes('Q') ? 'Q' : 'Y';
   const run = (model, connections) => {
     const circuit = new Circuit();
@@ -62,24 +65,34 @@ function same(operator, pattern, steps) {
       if (Object.values(connections).includes(net)) circuit.drive(net, value);
     }
     for (const step of steps) {
-      for (const [net, value] of Object.entries(step)) circuit.drive(net, value);
+      for (const [net, value] of Object.entries(step)) {
+        circuit.drive(net, value);
+        if (net === 'D' && Object.values(connections).includes('/D')) circuit.drive('/D', value < 2 ? 1 - value : 2);
+      }
       try { circuit.step(); } catch { return 'unsettled'; }
     }
     return circuit.read(output);
   };
-  const nets = Object.values(pins).filter(net => !['LOW', 'HIGH'].includes(net));
+  const nets = [...inputsOf(pins), output];
   return run(part, pins) === run('pattern/' + pattern, Object.fromEntries(nets.map(net => [net, net])));
 }
 function words(nets, values) {
   return nets.reduce((all, net) => all.flatMap(step => values.map(value => ({ ...step, [net]: value }))), [{}]);
 }
-for (const [name, { operator, fourState }] of Object.entries(patterns)) {
-  const nets = Object.values(parts[operator][1]).filter(net => !['Y', 'Q', 'LOW', 'HIGH'].includes(net));
+for (const [name, { operator, inputs, fourState }] of Object.entries(patterns)) {
+  const reference = parts[`${operator}/${inputs}`];
+  const nets = inputsOf(reference[1]);
   const clock = nets.find(net => net === 'EN' || net === 'CLK');
   // 記憶する型は、D を取り込んでから次の入力を与える。
-  const starts = clock ? [0, 1].map(D => [{ D, [clock]: 0 }, { D, [clock]: 1 }, { D, [clock]: 0 }]) : [[]];
-  const agree = values => starts.every(start => words(nets, values).every(step => same(operator, name, [...start, step])));
-  if (!clock) assert(agree([0, 1]), name);
-  assert.equal(agree([0, 1, 2, 3]), fourState, name);
+  const idle = Object.fromEntries(nets.map(net => [net, 1]));
+  const starts = clock ? [0, 1].flatMap(D => [0, 1].map(level =>
+    [{ ...idle, D, [clock]: 0 }, { [clock]: 1 }, { [clock]: 0 }, { [clock]: level }])) : [[]];
+  const agree = (values, split) => starts.every(start => words(nets, values).every(step =>
+    same(reference, name, [...start, ...split(step)])));
+  // 2 値では、入力を 1 本ずつ（クロックは最後に）変えれば、どの型も型番の演算子と一致する。
+  const last = net => net === clock;
+  assert(agree([0, 1], step => Object.entries(step).sort(([a], [b]) => last(a) - last(b)).map(([net, value]) => ({ [net]: value }))), name);
+  // fourState は、X・Z を含む値を同時に与えても一致すること。
+  assert.equal(agree([0, 1, 2, 3], step => [step]), fourState, name);
 }
 console.log(`${Object.keys(families).length} families, ${Object.keys(patterns).length} patterns`);
