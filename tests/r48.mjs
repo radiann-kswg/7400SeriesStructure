@@ -10,6 +10,12 @@ const { virtualCatalog, families, patterns } = JSON.parse(read('families/r48.jso
 
 assert(read(virtualCatalog).includes('export const definitions'));
 
+// The simplified TTL circuit floats when OE is low. HC244 has an active-low input.
+const ttl = families.ttl_std.outputs.TRI;
+assert.equal(ttl.enable, 'H');
+assert.equal(read(ttl.figure).match(/\(label "OE"/g)?.length, 2);
+assert.equal(families.cmos_hc.outputs.TRI.enable, 'L');
+
 // families/ の図は、すべて 1 回以上索引にある。索引にない図も、図のない索引も認めない。
 const figures = value => typeof value === 'string' ? value.endsWith('.kicad_sch') ? [value] : []
   : value && typeof value === 'object' ? Object.values(value).flatMap(figures) : [];
@@ -69,12 +75,17 @@ function same([part, pins], pattern, steps) {
         circuit.drive(net, value);
         if (net === 'D' && Object.values(connections).includes('/D')) circuit.drive('/D', value < 2 ? 1 - value : 2);
       }
-      try { circuit.step(); } catch { return 'unsettled'; }
+      try { circuit.step(); } catch (err) {
+        if (err.message !== 'Combinational circuit did not settle') throw err;
+        return 'unsettled';
+      }
     }
     return circuit.read(output);
   };
   const nets = [...inputsOf(pins), output];
-  return run(part, pins) === run('pattern/' + pattern, Object.fromEntries(nets.map(net => [net, net])));
+  const actual = run(part, pins);
+  assert.notEqual(actual, 'unsettled', part);
+  return actual === run('pattern/' + pattern, Object.fromEntries(nets.map(net => [net, net])));
 }
 function words(nets, values) {
   return nets.reduce((all, net) => all.flatMap(step => values.map(value => ({ ...step, [net]: value }))), [{}]);
@@ -95,4 +106,14 @@ for (const [name, { operator, inputs, fourState }] of Object.entries(patterns)) 
   // fourState は、X・Z を含む値を同時に与えても一致すること。
   assert.equal(agree([0, 1, 2, 3], step => [step]), fourState, name);
 }
+// An example can explain a circuit even when its internal signals cannot be overlaid.
+for (const S of [2, 3]) {
+  assert(!same(parts['MUX/3'], 'mux_2to1', [{ S, A: 1, B: 1 }]));
+}
+for (const EN of [2, 3]) {
+  assert(!same(parts['LATCH/2'], 'd_latch', [{ D: 1, EN: 1 }, { D: 0, EN: 0 }, { D: 1, EN }]));
+}
+const held = [{ D: 1, CLK: 0 }, { CLK: 1 }, { CLK: 0 }];
+assert(!same(parts['RISE/2'], 'd_flipflop_edge', [...held, { D: 0, CLK: 1 }]));
+assert(same(parts['RISE/2'], 'd_flipflop_edge', [...held, { D: 0 }, { CLK: 1 }]));
 console.log(`${Object.keys(families).length} families, ${Object.keys(patterns).length} patterns`);

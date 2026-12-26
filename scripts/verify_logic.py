@@ -11,6 +11,7 @@ expected in these explanatory drawings (see ERC_EXPECTED).
 Usage: python scripts/verify_logic.py [path-filter ...]     (exit status 1 on any failure)
 """
 import json, os, re, subprocess, sys
+from graphlib import CycleError, TopologicalSorter
 import xml.etree.ElementTree as ET
 
 import figures_gates, figures_ttl
@@ -78,6 +79,7 @@ class Sim:
         names = sorted(self.val)
         start = tuple(self.forced.get(n, self.val[n]) for n in names)
         seen, todo, ends = {start}, [start], set()
+        transitions = TopologicalSorter()
         while todo:
             state = todo.pop(); val = dict(zip(names, state)); stable = True
             for out, fn, nets in gates:
@@ -86,8 +88,15 @@ class Sim:
                 if new == val[out]: continue
                 stable = False
                 after = tuple(new if n == out else val[n] for n in names)
+                transitions.add(after, state)
                 if after not in seen: seen.add(after); todo.append(after)
             if stable: ends.add(state)
+        # Distinct orders can rejoin a state without forming a loop. A reachable
+        # cycle, however, invalidates convergence even with one stable outcome.
+        try:
+            transitions.prepare()
+        except CycleError as error:
+            raise AssertionError(f"gate update cycle after {env}: {error.args[1]}") from error
         assert len(ends) == 1, "result depends on gate order after %s: %d outcomes" % (env, len(ends))
         self.val = dict(zip(names, ends.pop()))
 
