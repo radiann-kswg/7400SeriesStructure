@@ -11,7 +11,7 @@
 
 Collection の動作例と対応する 607 型番には、機能モデルと動作図の観測点、実型番ごとの照合記録と PDF の該当ページを併記した。動作図の矢印は読む順を示し、時間間隔を表さない。
 
-動作図のない 132 型番ではデータブックの構成説明・選択表などから確認できる範囲だけをまとめた。資料ごとの開発段階や版が異なるため、現行品の仕様として扱わない。
+動作図のない 133 型番ではデータブックの構成説明・選択表などから確認できる範囲だけをまとめた。資料ごとの開発段階や版が異なるため、現行品の仕様として扱わない。
 
 対照表や型番索引などに限られる 74x59・74x117・74x119・74x515 は「機能未照合」と記した。個別仕様を類似品から補っていない。
 
@@ -369,6 +369,7 @@ Collection の動作例と対応する 607 型番には、機能モデルと動�
 | [74x412](74x412.md) | ストローブで入力を保持 | [フリップフロップとラッチ](../patterns/05_flipflops_latches/README.md) | [SN74S412N p.1128](https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1985_TI_The_TTL_Data_Book_Vol_2.pdf#page=1128) | — |
 | [74x413](74x413.md) | 64語×4ビットの記憶を内蔵するFIFO | [メモリ](../patterns/12_memory_storage/README.md) | [74F413 p.418](https://archive.org/download/NationalSemiconductor1988FASTAdvancedSchottkyDatabook/National%20Semiconductor%201988%20FAST%20Advanced%20Schottky%20Databook.pdf#page=418) | — |
 | [74x414](74x414.md) | 割込み要求の優先順位と受付レベル | [符号化とデコード](../patterns/06_encoders_decoders/README.md) | [UCY74S414N p.2](https://web.archive.org/web/20180831035405id_/http://pdf.datasheetcatalog.com/datasheet/CEMI/mXyztyxr.pdf#page=2) | — |
+| [74x416](74x416.md) | 送信と受信で共用するバス | [三状態バッファ](../patterns/01_buffers_inverters/README.md) | [UCY74S416N p.2](https://datasheet.datasheetarchive.com/originals/distributors/Datasheets-7/DSA-130475.pdf#page=2) | — |
 | [74x417](74x417.md) | 2進と5進の計数部 | [カウンタ](../patterns/08_counters/README.md) | [MCC4017/74417 p.411](https://archive.org/download/bitsavers_motoroladauctorDataLibraryVol8Chips_17508458/1976_Semiconductor_Data_Library_Vol_8_Chips.pdf#page=411) | — |
 | [74x420](74x420.md) | 同じ語から検査符号を再生成 | [パリティツリー](../patterns/11_error_detection_correction/README.md) | [74F420 p.433](https://ftpmirror.your.org/pub/misc/bitsavers/components/national/_dataBooks/1990_400023_FAST_Advanced_Schottky_TTL_Logic_Databook.pdf#page=433) | — |
 | [74x422](74x422.md) | 正パルスを途中で終了 | — | [SN74LS422N p.1134](https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1985_TI_The_TTL_Data_Book_Vol_2.pdf#page=1134) | — |
