@@ -42,6 +42,8 @@ scripts/gen_sch.py      図の定義（Python）→ 全 .kicad_sch を生成。�
                         figures_ttl.py（トランジスタレベル）と figures_gates.py（ゲートレベル）に置く
 scripts/export_svg.py   全 .kicad_sch → svg/ を再生成
 scripts/verify_logic.py 生成した図が意図どおりの回路かを検証（ネットリストの論理シミュレーション・接続照合・ERC）
+seriesMCPAndAnalog/     【サブモジュール】アナログ信号用 DIP IC の構造資料（D18。中では編集しない）
+seriesMemory/           【サブモジュール】記憶器 DIP IC の構造資料（D18。中では編集しない）
 docs/DECISIONS.md       設計上の決定事項（変えるときはここを更新）
 docs/design/images/     概要の図（PNG）。回路の図ではなく、Claude Design で作図して書き出す（D15）。下の「図（KiCAD）のルール」の対象外
 ```

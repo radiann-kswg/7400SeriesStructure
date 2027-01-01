@@ -21,6 +21,7 @@ Collection 側の作業ログ `work-in-progress/2026-10-08_structures_submodule_
 | D15 | リポジトリの読み方や図の生成の流れを示す「概要の図」は、回路の図（D4・D10）とは別に扱う。Claude Design のキャンバスで作図して PNG に書き出し、`docs/design/images/` に置く。回路ではないので `gen_sch.py` / `verify_logic.py` の対象外で、図中の文字は日本語でよい。正本は README などの本文で、図は閲覧用。一覧と直し方は `docs/design/images/README.md`（2026-12-07） |
 | D16 | 仮想 IC は `unity/`・`dotnet/`・JavaScript パッケージとして配布する。ゲートレベルの回路は KiCad のネットリストから生成し、個別 IC は照合済みの DIP 仕様に基づく等価モデルを使う。出典は `scripts/virtual_part_sources.json`（2026-12-10） |
 | D17 | D13 の型番別補足を、動作図のある型番と構成説明や索引で調査した型番に拡張する。外から観測できる信号の流れと、メーカー図で確認した構成は別の節に置く。個別の機能を裏付ける資料がない場合は機能未照合と表示する。機能の確認だけで仮想 IC やピン仕様を追加しない（2026-12-15） |
+| D18 | アナログ信号用と記憶器の構造資料 [MCPAndAnalogDIPSeriesStructure](https://github.com/radiann-kswg/MCPAndAnalogDIPSeriesStructure)・[MemoryDIPSeriesStructure](https://github.com/radiann-kswg/MemoryDIPSeriesStructure) を、`seriesMCPAndAnalog/`・`seriesMemory/` のサブモジュールとして持つ（2027-01-01 所有者の決定。名前は Claude が Collection 側に合わせた）。VariousDIPSeriesStructure も同じ 2 件を持ち、参照先のコミットは両方でそろえる。図の生成と仮想 IC の対象には含めない |
 
 パイロット（2026-10-08）: `families/ttl_std/` 4 図、`families/cmos_hc/` 2 図、`patterns/05_flipflops_latches/` 3 図、`parts/74x00.md`。標準 TTL の抵抗値は TI SDLS029C p.4 で照合済み。
 

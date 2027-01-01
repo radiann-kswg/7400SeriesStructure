@@ -10,6 +10,8 @@
 
 型番の資料と入手情報は [7400SeriesCollection](https://github.com/radiann-kswg/7400SeriesCollection) を参照してください。本リポジトリはそこへ `structures/` サブモジュールとして同梱されます。
 
+74 系以外では、アナログ信号用 DIP IC の [MCPAndAnalogDIPSeriesStructure](https://github.com/radiann-kswg/MCPAndAnalogDIPSeriesStructure)（`seriesMCPAndAnalog/`）と、記憶器 DIP IC の [MemoryDIPSeriesStructure](https://github.com/radiann-kswg/MemoryDIPSeriesStructure)（`seriesMemory/`）をサブモジュールとして持ちます。
+
 回路の資料から生成した、Unity・.NET・JavaScript で動く仮想 IC もここにあります（下の「詳しく」の「仮想 IC」）。
 
 ## 図の例: 74x00 を 2 つの深さで読む

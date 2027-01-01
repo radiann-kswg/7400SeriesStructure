@@ -6,3 +6,9 @@
 	path = third_party/fonts/x8y12pxDenkiChip
 	url = https://github.com/hicchicc/x8y12pxDenkiChip
 	shallow = true
+[submodule "seriesMCPAndAnalog"]
+	path = seriesMCPAndAnalog
+	url = https://github.com/radiann-kswg/MCPAndAnalogDIPSeriesStructure.git
+[submodule "seriesMemory"]
+	path = seriesMemory
+	url = https://github.com/radiann-kswg/MemoryDIPSeriesStructure.git
